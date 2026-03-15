@@ -1,0 +1,834 @@
+{
+	"info": {
+		"_postman_id": "468f3a39-9d7a-4c2f-8b21-4f167a5f97fc",
+		"name": "Library Management System - Full",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Books",
+			"item": [
+				{
+					"name": "Add Book",
+					"request": {
+						"auth": {
+							"type": "basic",
+							"basic": [
+								{
+									"key": "password",
+									"value": "admin123",
+									"type": "string"
+								},
+								{
+									"key": "username",
+									"value": "admin",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"title\": \"Clean Architecture\",\n    \"author\": \"Robert C. Martin\",\n    \"isbn\": \"978-0134494166\",\n    \"available_quantity\": 5,\n    \"shelf_location\": \"A2-202\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}/books",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"books"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update Book",
+					"request": {
+						"auth": {
+							"type": "basic",
+							"basic": [
+								{
+									"key": "password",
+									"value": "admin123",
+									"type": "string"
+								},
+								{
+									"key": "username",
+									"value": "admin",
+									"type": "string"
+								}
+							]
+						},
+						"method": "PATCH",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"available_quantity\": 8\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}/books/PASTE_BOOK_UUID_HERE",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"books",
+								"PASTE_BOOK_UUID_HERE"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delete Book",
+					"request": {
+						"auth": {
+							"type": "basic",
+							"basic": [
+								{
+									"key": "password",
+									"value": "admin123",
+									"type": "string"
+								},
+								{
+									"key": "username",
+									"value": "admin",
+									"type": "string"
+								}
+							]
+						},
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/books/PASTE_BOOK_UUID_HERE",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"books",
+								"PASTE_BOOK_UUID_HERE"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "List All Books",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/books?page=1&limit=10",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"books"
+							],
+							"query": [
+								{
+									"key": "page",
+									"value": "1"
+								},
+								{
+									"key": "limit",
+									"value": "10"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Search Books",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/books?title=Clean&author=Martin&isbn=978",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"books"
+							],
+							"query": [
+								{
+									"key": "title",
+									"value": "Clean"
+								},
+								{
+									"key": "author",
+									"value": "Martin"
+								},
+								{
+									"key": "isbn",
+									"value": "978"
+								}
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Borrowers",
+			"item": [
+				{
+					"name": "Register Borrower",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"Alice Smith\",\n    \"email\": \"alice@example.com\",\n    \"password\": \"alicepass123\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}/borrowers/register",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"borrowers",
+								"register"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update Borrower",
+					"request": {
+						"method": "PATCH",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"Alice Jones\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}/borrowers/PASTE_BORROWER_UUID_HERE",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"borrowers",
+								"PASTE_BORROWER_UUID_HERE"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delete Borrower",
+					"request": {
+						"auth": {
+							"type": "basic",
+							"basic": [
+								{
+									"key": "password",
+									"value": "admin123",
+									"type": "string"
+								},
+								{
+									"key": "username",
+									"value": "admin",
+									"type": "string"
+								}
+							]
+						},
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/borrowers/PASTE_BORROWER_UUID_HERE",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"borrowers",
+								"PASTE_BORROWER_UUID_HERE"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "List All Borrowers",
+					"request": {
+						"auth": {
+							"type": "basic",
+							"basic": [
+								{
+									"key": "password",
+									"value": "admin123",
+									"type": "string"
+								},
+								{
+									"key": "username",
+									"value": "admin",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/borrowers?page=1&limit=10",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"borrowers"
+							],
+							"query": [
+								{
+									"key": "page",
+									"value": "1"
+								},
+								{
+									"key": "limit",
+									"value": "10"
+								}
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Borrowing Process",
+			"item": [
+				{
+					"name": "Checkout Book",
+					"request": {
+						"auth": {
+							"type": "basic",
+							"basic": [
+								{
+									"key": "password",
+									"value": "admin123",
+									"type": "string"
+								},
+								{
+									"key": "username",
+									"value": "admin",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"book_id\": \"PASTE_BOOK_UUID_HERE\",\n    \"borrower_id\": \"PASTE_BORROWER_UUID_HERE\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}/borrowings/checkout",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"borrowings",
+								"checkout"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Return Book",
+					"request": {
+						"auth": {
+							"type": "basic",
+							"basic": [
+								{
+									"key": "password",
+									"value": "admin123",
+									"type": "string"
+								},
+								{
+									"key": "username",
+									"value": "admin",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"book_id\": \"PASTE_BOOK_UUID_HERE\",\n    \"borrower_id\": \"PASTE_BORROWER_UUID_HERE\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}/borrowings/return",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"borrowings",
+								"return"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Check Currently Borrowed",
+					"request": {
+						"auth": {
+							"type": "basic",
+							"basic": [
+								{
+									"key": "password",
+									"value": "admin123",
+									"type": "string"
+								},
+								{
+									"key": "username",
+									"value": "admin",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/borrowings/active/PASTE_BORROWER_UUID_HERE",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"borrowings",
+								"active",
+								"PASTE_BORROWER_UUID_HERE"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Check Overdue Books",
+					"request": {
+						"auth": {
+							"type": "basic",
+							"basic": [
+								{
+									"key": "password",
+									"value": "admin123",
+									"type": "string"
+								},
+								{
+									"key": "username",
+									"value": "admin",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/borrowings/overdue",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"borrowings",
+								"overdue"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Reports",
+			"item": [
+				{
+					"name": "Export Borrowings (Last Month - CSV)",
+					"request": {
+						"auth": {
+							"type": "basic",
+							"basic": [
+								{
+									"key": "password",
+									"value": "admin123",
+									"type": "string"
+								},
+								{
+									"key": "username",
+									"value": "admin",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/reports/borrowings?format=csv",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"reports",
+								"borrowings"
+							],
+							"query": [
+								{
+									"key": "format",
+									"value": "csv"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Export Borrowings (Last Month - XLSX)",
+					"request": {
+						"auth": {
+							"type": "basic",
+							"basic": [
+								{
+									"key": "password",
+									"value": "admin123",
+									"type": "string"
+								},
+								{
+									"key": "username",
+									"value": "admin",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/reports/borrowings?format=xlsx",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"reports",
+								"borrowings"
+							],
+							"query": [
+								{
+									"key": "format",
+									"value": "xlsx"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Export Borrowings (Custom Period - CSV)",
+					"request": {
+						"auth": {
+							"type": "basic",
+							"basic": [
+								{
+									"key": "password",
+									"value": "admin123",
+									"type": "string"
+								},
+								{
+									"key": "username",
+									"value": "admin",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/reports/borrowings?from=2026-03-01&to=2026-03-31&format=csv",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"reports",
+								"borrowings"
+							],
+							"query": [
+								{
+									"key": "from",
+									"value": "2026-03-01"
+								},
+								{
+									"key": "to",
+									"value": "2026-03-31"
+								},
+								{
+									"key": "format",
+									"value": "csv"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Export Borrowings (Custom Period - XLSX)",
+					"request": {
+						"auth": {
+							"type": "basic",
+							"basic": [
+								{
+									"key": "password",
+									"value": "admin123",
+									"type": "string"
+								},
+								{
+									"key": "username",
+									"value": "admin",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/reports/borrowings?from=2026-03-01&to=2026-03-31&format=xlsx",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"reports",
+								"borrowings"
+							],
+							"query": [
+								{
+									"key": "from",
+									"value": "2026-03-01"
+								},
+								{
+									"key": "to",
+									"value": "2026-03-31"
+								},
+								{
+									"key": "format",
+									"value": "xlsx"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Export Overdue (Last Month - CSV)",
+					"request": {
+						"auth": {
+							"type": "basic",
+							"basic": [
+								{
+									"key": "password",
+									"value": "admin123",
+									"type": "string"
+								},
+								{
+									"key": "username",
+									"value": "admin",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/reports/overdue?format=csv",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"reports",
+								"overdue"
+							],
+							"query": [
+								{
+									"key": "format",
+									"value": "csv"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Export Overdue (Last Month - XLSX)",
+					"request": {
+						"auth": {
+							"type": "basic",
+							"basic": [
+								{
+									"key": "password",
+									"value": "admin123",
+									"type": "string"
+								},
+								{
+									"key": "username",
+									"value": "admin",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/reports/overdue?format=xlsx",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"reports",
+								"overdue"
+							],
+							"query": [
+								{
+									"key": "format",
+									"value": "xlsx"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Export Overdue (Custom Period - CSV)",
+					"request": {
+						"auth": {
+							"type": "basic",
+							"basic": [
+								{
+									"key": "password",
+									"value": "admin123",
+									"type": "string"
+								},
+								{
+									"key": "username",
+									"value": "admin",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/reports/overdue?from=2026-03-01&to=2026-03-31&format=csv",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"reports",
+								"overdue"
+							],
+							"query": [
+								{
+									"key": "from",
+									"value": "2026-03-01"
+								},
+								{
+									"key": "to",
+									"value": "2026-03-31"
+								},
+								{
+									"key": "format",
+									"value": "csv"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Export Overdue (Custom Period - XLSX)",
+					"request": {
+						"auth": {
+							"type": "basic",
+							"basic": [
+								{
+									"key": "password",
+									"value": "admin123",
+									"type": "string"
+								},
+								{
+									"key": "username",
+									"value": "admin",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/reports/overdue?from=2026-03-01&to=2026-03-31&format=xlsx",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"reports",
+								"overdue"
+							],
+							"query": [
+								{
+									"key": "from",
+									"value": "2026-03-01"
+								},
+								{
+									"key": "to",
+									"value": "2026-03-31"
+								},
+								{
+									"key": "format",
+									"value": "xlsx"
+								}
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		}
+	],
+	"variable": [
+		{
+			"key": "baseUrl",
+			"value": "http://localhost:3000",
+			"type": "string"
+		}
+	]
+}
