@@ -2,6 +2,9 @@ FROM node:22-alpine AS builder
 
 WORKDIR /app
 
+# Build tools for native modules (e.g. bcrypt)
+RUN apk add --no-cache python3 make g++
+
 # Install pnpm globally
 RUN npm install -g pnpm
 
@@ -10,6 +13,9 @@ COPY package.json pnpm-lock.yaml ./
 
 # Install all dependencies (no frozen-lockfile so clone + build works for reviewers)
 RUN pnpm install
+
+# Ensure bcrypt native addon is built for this platform
+RUN pnpm rebuild bcrypt
 
 # Copy source code
 COPY . .
