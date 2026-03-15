@@ -102,6 +102,10 @@ Protected routes use **Basic Auth.** Default credentials (configurable in `.env`
 
 ---
 
+## Database Schema
+
+Open [docs/database-schema.html](docs/database-schema.html) in a browser, then **Print → Save as PDF** (Ctrl+P / Cmd+P).
+
 ## Database Design & Assumptions
 - **Pessimistic Locking:** Checkout and return use TypeORM transactions with `pessimistic_write` for concurrency safety.
 - **Indexing:** Indexes on `Book` (`title`, `author`, `isbn`) for read-heavy search/list.

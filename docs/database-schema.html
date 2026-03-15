@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Library Management System – Database Schema</title>
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+  <style>
+    * { box-sizing: border-box; }
+    body { font-family: system-ui, -apple-system, sans-serif; max-width: 900px; margin: 0 auto; padding: 2rem; color: #1a1a1a; }
+    h1 { font-size: 1.5rem; margin-bottom: 0.25rem; }
+    .subtitle { color: #555; font-size: 0.95rem; margin-bottom: 2rem; }
+    h2 { font-size: 1.15rem; margin-top: 2rem; margin-bottom: 0.75rem; border-bottom: 1px solid #ddd; padding-bottom: 0.25rem; }
+    .mermaid { background: #fafafa; padding: 1.5rem; border-radius: 8px; margin: 1rem 0; text-align: center; }
+    table { width: 100%; border-collapse: collapse; margin: 0.5rem 0 1.5rem; font-size: 0.9rem; }
+    th, td { border: 1px solid #ddd; padding: 0.5rem 0.75rem; text-align: left; }
+    th { background: #f5f5f5; font-weight: 600; }
+    tr:nth-child(even) { background: #fafafa; }
+    .note { font-size: 0.85rem; color: #666; margin-top: 2rem; }
+    @media print {
+      body { padding: 1rem; }
+      .mermaid { background: #fff; border: 1px solid #eee; }
+      h2 { page-break-after: avoid; }
+      table { page-break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <h1>Library Management System</h1>
+  <p class="subtitle">Database schema – PostgreSQL (TypeORM)</p>
+
+  <h2>Entity relationship diagram</h2>
+  <div class="mermaid">
+erDiagram
+    books ||--o{ borrowing_records : "has"
+    borrowers ||--o{ borrowing_records : "has"
+
+    books {
+        uuid id PK
+        varchar title
+        varchar author
+        varchar isbn UK
+        int available_quantity
+        varchar shelf_location
+        timestamp created_at
+        timestamp updated_at
+    }
+
+    borrowers {
+        uuid id PK
+        varchar name
+        varchar email UK
+        varchar password
+        timestamp registered_date
+        timestamp created_at
+        timestamp updated_at
+    }
+
+    borrowing_records {
+        uuid id PK
+        uuid book_id FK
+        uuid borrower_id FK
+        timestamp checkout_date
+        timestamp due_date
+        timestamp return_date
+        enum status
+        timestamp created_at
+        timestamp updated_at
+    }
+  </div>
+
+  <h2>Table: books</h2>
+  <table>
+    <thead><tr><th>Column</th><th>Type</th><th>Constraints</th></tr></thead>
+    <tbody>
+      <tr><td>id</td><td>uuid</td><td>PK, default uuid_generate_v4()</td></tr>
+      <tr><td>title</td><td>varchar(255)</td><td>NOT NULL, indexed</td></tr>
+      <tr><td>author</td><td>varchar(255)</td><td>NOT NULL, indexed</td></tr>
+      <tr><td>isbn</td><td>varchar(20)</td><td>NOT NULL, UNIQUE, indexed</td></tr>
+      <tr><td>available_quantity</td><td>int</td><td>NOT NULL, default 0</td></tr>
+      <tr><td>shelf_location</td><td>varchar(100)</td><td>NOT NULL</td></tr>
+      <tr><td>created_at</td><td>timestamp</td><td>NOT NULL, default now()</td></tr>
+      <tr><td>updated_at</td><td>timestamp</td><td>NOT NULL, default now()</td></tr>
+    </tbody>
+  </table>
+  <p class="note">Unique: (title, author)</p>
+
+  <h2>Table: borrowers</h2>
+  <table>
+    <thead><tr><th>Column</th><th>Type</th><th>Constraints</th></tr></thead>
+    <tbody>
+      <tr><td>id</td><td>uuid</td><td>PK, default uuid_generate_v4()</td></tr>
+      <tr><td>name</td><td>varchar(255)</td><td>NOT NULL, indexed</td></tr>
+      <tr><td>email</td><td>varchar(255)</td><td>NOT NULL, UNIQUE</td></tr>
+      <tr><td>password</td><td>varchar(255)</td><td>NOT NULL (bcrypt hashed)</td></tr>
+      <tr><td>registered_date</td><td>timestamp</td><td>NOT NULL, default now()</td></tr>
+      <tr><td>created_at</td><td>timestamp</td><td>NOT NULL, default now()</td></tr>
+      <tr><td>updated_at</td><td>timestamp</td><td>NOT NULL, default now()</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Table: borrowing_records</h2>
+  <table>
+    <thead><tr><th>Column</th><th>Type</th><th>Constraints</th></tr></thead>
+    <tbody>
+      <tr><td>id</td><td>uuid</td><td>PK, default uuid_generate_v4()</td></tr>
+      <tr><td>book_id</td><td>uuid</td><td>FK → books(id), ON DELETE CASCADE</td></tr>
+      <tr><td>borrower_id</td><td>uuid</td><td>FK → borrowers(id), ON DELETE CASCADE</td></tr>
+      <tr><td>checkout_date</td><td>timestamp</td><td>NOT NULL</td></tr>
+      <tr><td>due_date</td><td>timestamp</td><td>NOT NULL (checkout + 14 days)</td></tr>
+      <tr><td>return_date</td><td>timestamp</td><td>nullable</td></tr>
+      <tr><td>status</td><td>enum</td><td>ACTIVE | RETURNED, default ACTIVE</td></tr>
+      <tr><td>created_at</td><td>timestamp</td><td>NOT NULL, default now()</td></tr>
+      <tr><td>updated_at</td><td>timestamp</td><td>NOT NULL, default now()</td></tr>
+    </tbody>
+  </table>
+  <p class="note">Indexes: book_id, borrower_id, status. Extension: uuid-ossp.</p>
+
+  <script>
+    mermaid.initialize({ startOnLoad: true, theme: 'neutral', er: { diagramPadding: 16 } });
+  </script>
+</body>
+</html>
