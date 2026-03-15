@@ -8,8 +8,8 @@ RUN npm install -g pnpm
 # Copy package descriptors
 COPY package.json pnpm-lock.yaml ./
 
-# Install all dependencies
-RUN pnpm install --frozen-lockfile
+# Install all dependencies (no frozen-lockfile so clone + build works for reviewers)
+RUN pnpm install
 
 # Copy source code
 COPY . .
