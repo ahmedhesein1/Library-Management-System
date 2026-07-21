@@ -1,4 +1,4 @@
-# Library Management System - Bosta Backend Technical Assessment
+# Library Management System
 
 A RESTful API built with **NestJS** and **PostgreSQL** that facilitates library operations: managing books, registering borrowers, processing checkouts/returns, and generating aggregated analytical reports.
 
